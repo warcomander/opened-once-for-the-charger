@@ -14,14 +14,24 @@ LINE = (
 )
 
 
+def check(line: str) -> str:
+    """Guard the entry format: one line, 1-160 characters, no padding."""
+    if not 1 <= len(line) <= 160:
+        raise ValueError(f"entry must be 1-160 chars, got {len(line)}")
+    if "\n" in line or line != line.strip():
+        raise ValueError("entry must be a single unpadded line")
+    return line
+
+
 def main() -> None:
     # The grader reads /output/entry.txt: UTF-8, one line, 1-160 chars.
+    line = check(LINE)
     output_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="") as fh:
-        fh.write(LINE)
-    print(LINE)
+        fh.write(line)
+    print(line)
 
 
 if __name__ == "__main__":
